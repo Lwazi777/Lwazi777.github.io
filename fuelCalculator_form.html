@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+{% extends "layout.html"%}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuel Calculator</title>
+    <link 
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" 
+        rel="stylesheet"
+    >
+</head>
+<body>
+    {% block content %}
+
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+
+                <!-- LEFT COLUMN: DESCRIPTION & DISCLAIMER -->
+                <div class="col-12 col-md-5 mb-4">
+                    <div class="p-4 bg-white shadow-sm rounded">
+
+                        <h4 class="mb-3">About This Fuel Calculator</h4>
+                        <p>
+                            This fuel cost calculator helps you estimate how much fuel your trip will require and 
+                            what the total cost will be based on your vehicle’s fuel consumption, the distance 
+                            you plan to travel, and the current fuel price per litre.
+                        </p>
+
+                        <p>
+                            By entering your route distance and your average fuel consumption in litres per 
+                            100 kilometres, the tool calculates the total litres needed and the estimated cost 
+                            for the trip. This is useful for budgeting road trips, monitoring monthly travel 
+                            expenses, or planning fuel-efficient routes.
+                        </p>
+
+                        <h5 class="mt-4">Disclaimer</h5>
+                        <p class="text-muted">
+                            This calculator is only an estimation tool. Actual fuel usage may vary depending on 
+                            driving style, road conditions, tyre pressure, traffic, load weight, weather, and 
+                            the accuracy of your vehicle’s stated fuel consumption.
+                            <br><br>
+                            Fuel prices can also fluctuate frequently. Always confirm current fuel prices with 
+                            your local petrol station for the most accurate budgeting.
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: EXISTING FUEL CALCULATOR -->
+                <div class="col-12 col-md-6">
+
+                    <div class="card shadow-lg p-4">
+                        <h3 class="text-center mb-4">🚗 Fuel Cost Calculator</h3>
+
+                        <form id="fuelForm" action="/fuel_form" method="post">
+                            <div class="mb-3">
+                                <label class="form-label">Distance (km)</label>
+                                <input name="distance" type="number" step="0.1" class="form-control" id="distance" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Fuel Consumption (L/100km)</label>
+                                <input name="fuelConsumption" type="number" step="0.1" class="form-control" id="consumption" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Fuel Price (per litre)</label>
+                                <input name="fuelPrice" type="number" step="0.01" class="form-control" id="price" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">
+                                Calculate
+                            </button>
+                        </form>
+
+                        <div id="result" class="result-box mt-4">
+                            <h5>Results:</h5>
+                            <p><strong>Total litres: {{litresNeeded}}</strong></p>
+                            <p><strong>Total cost: R{{totalCost}}</strong></p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    {% endblock %}
+
+</body>
+</html>
